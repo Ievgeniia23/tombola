@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tombola</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>🎱 TOMBOLA</h1>
+
+    <!-- Controlli -->
+    <div id="controlli">
+      <button id="btnInizio">Inizia partita</button>
+      <button id="btnNumero" disabled>Estrai numero</button>
+      <button id="btnReset">Reset</button>
+    </div>
+
+    <!-- Numero estratto -->
+    <div id="estratto-wrap">
+      <div id="estratto-label"></div>
+      <div id="estratto-num"></div>
+    </div>
+
+    <!-- Tabellone e Schede -->
+    <div class="container">
+      <div id="tabellone-wrap">
+        <h2>TABELLONE</h2>
+        <div id="tabellone"></div>
+      </div>
+
+      <!-- Schede -->
+      <div id="schede-wrap">
+        <h2 id="schede-titolo">LE TUE SCHEDE</h2>
+        <div id="schede-container"></div>
+
+      </div>
+    </div>
+
+    <!-- Toast notifiche -->
+    <div id="toast"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,222 @@
+
+    /* ── Reset & variabili ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:   #2d6a4f;
+      --verde-l: #52b788;
+      --giallo:  #f4d35e;
+      --rosso:   #e63946;
+      --carta:   #fdf8f0;
+      --testo:   #1a1a1a;
+      --grigio:  #888;
+      --bordo:   #ccc;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: var(--verde);
+      color: var(--testo);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--giallo);
+      font-size: 2rem;
+      letter-spacing: .1em;
+      margin-bottom: 16px;
+      text-shadow: 1px 2px 4px rgba(0,0,0,.4);
+    }
+
+    /* ── Controlli ── */
+    #controlli {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity .2s, transform .1s;
+    }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    button:not(:disabled):active { transform: scale(.97); }
+
+    #btnInizio  { background: var(--giallo); color: var(--testo); }
+    #btnNumero  { background: var(--verde-l); color: #fff; }
+    #btnReset   { background: var(--rosso);  color: #fff; }
+
+    /* ── Ultimo numero estratto ── */
+    #estratto-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+      min-height: 70px;
+    }
+    #estratto-label { color: var(--giallo); font-size: .9rem; letter-spacing: .05em; }
+    #estratto-num {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 2px 2px 6px rgba(0,0,0,.5);
+    }
+
+    /* ── Tabellone ── */
+
+    .container{
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    #tabellone-wrap {
+      background: var(--carta);
+      border-radius: 10px;
+      padding: 14px;
+      flex: 0 0 auto;
+      width: 680px;
+    
+    }
+    #tabellone-wrap h2 { font-size: 1rem; color: var(--grigio); margin-bottom: 8px; text-align: center; }
+
+    #tabellone {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 5px;
+    }
+
+    .cella-tabellone {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid var(--bordo);
+      font-size: 1rem;
+      font-weight: bold;
+      background: #fff;
+      color: var(--testo);
+      transition: background .3s, color .3s, border-color .3s;
+      cursor: default;
+    }
+    .cella-tabellone.estratto {
+      background: var(--rosso);
+      color: #fff;
+      border-color: var(--rosso);
+    }
+
+    /* ── Schede ── */
+    #schede-wrap { 
+      flex: 1; 
+      min-width: 0;
+    }
+    #schede-wrap h2 { color: var(--giallo); font-size: 1rem; margin-bottom: 12px; text-align: center; letter-spacing: .05em; }
+
+    #schede-titolo{
+      display: none;
+    }
+
+    #schede-container {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .scheda {
+      background: var(--carta);
+      border-radius: 8px;
+      padding: 12px;
+      flex: 0 0 auto;
+    }
+    .scheda-title {
+      font-size: .75rem;
+      font-weight: bold;
+      color: var(--grigio);
+      margin-bottom: 8px;
+      text-align: center;
+      letter-spacing: .05em;
+    }
+
+    .scheda-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 32px);
+      grid-template-rows: repeat(3, 32px);
+      gap: 4px;
+    }
+
+    .cella-scheda {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: .82rem;
+      font-weight: bold;
+      background: #e8e0d5;
+      color: var(--testo);
+      transition: background .3s, color .3s;
+    }
+    .cella-scheda.vuota {
+      background: transparent;
+      color: transparent;
+    }
+    .cella-scheda.segnata {
+      background: var(--verde);
+      color: #fff;
+    }
+
+    /* ── Premi ── */
+    .premi-scheda {
+      margin-top: 6px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 22px;
+    }
+    .premio-badge {
+      font-size: .65rem;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: var(--giallo);
+      color: var(--testo);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .premio-badge.tombola-badge {
+      background: var(--rosso);
+      color: #fff;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--giallo);
+      color: var(--testo);
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      transition: transform .35s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    #toast.visibile { transform: translateX(-50%) translateY(0); }
+    #toast.tombola-toast { background: var(--rosso); color: #fff; }
